@@ -1,5 +1,9 @@
 # Personal Blog
 
+[English](#personal-blog) | [简体中文](#简体中文)
+
+Maintainer: [gonwe](https://github.com/gonwe) · [Project standards](https://github.com/gonwe/gonwe/blob/main/PROJECT_STANDARDS.md)
+
 A personal website and technical blog about software development, technology, and everyday experiments.
 
 [Visit gonwe.cn](https://gonwe.cn)
