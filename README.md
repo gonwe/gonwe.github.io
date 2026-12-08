@@ -13,3 +13,7 @@ A personal website and technical blog about software development, technology, an
 个人网站与技术博客，记录软件开发、技术探索和日常折腾。
 
 [访问博客](https://gonwe.cn)
+
+## Independent pages / 独立页面
+
+- [Zunyi Travel Guide / 见义·遵义](https://gonwe.cn/zunyi/) — static travel guide; [directory-specific rights notice](zunyi/RIGHTS.md).
