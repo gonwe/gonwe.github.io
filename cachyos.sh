@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CachyOS KDE Wayland · 默认安装中文输入法及办公软件
+# CachyOS X11 / Wayland · 默认安装中文输入法及办公软件
 # 可选参数 --ime-only 或 --dry-run
 set -eu
 main() {
@@ -8,24 +8,52 @@ case ${1:---office} in
   --office|--ime-only) ;;
   *) echo "用法：bash cachyos.sh [--office|--ime-only|--dry-run]" >&2; exit 2 ;;
 esac
+(( EUID != 0 )) || { echo "请用普通用户运行，安装时会请求 sudo 权限"; exit 1; }
+desktop=${XDG_CURRENT_DESKTOP:-${XDG_SESSION_DESKTOP:-${DESKTOP_SESSION:-unknown}}}
+session=${XDG_SESSION_TYPE:-}
+if [[ -z $session ]]; then
+  if [[ -n ${WAYLAND_DISPLAY:-} ]]; then session=wayland
+  elif [[ -n ${DISPLAY:-} ]]; then session=x11
+  else session=unknown
+  fi
+fi
+echo "桌面：$desktop / $session"
 exec </dev/tty
-[[ $EUID != 0 && ${XDG_SESSION_TYPE:-} == wayland && ${XDG_CURRENT_DESKTOP:-} == *KDE* ]] || { echo "请在 KDE Wayland 普通用户终端运行"; exit 1; }
 sudo pacman -Syu --needed yay git base-devel noto-fonts-cjk noto-fonts-emoji fcitx5 fcitx5-qt fcitx5-gtk fcitx5-configtool fcitx5-chinese-addons fcitx5-rime
 cfg=${XDG_CONFIG_HOME:-$HOME/.config}/fcitx5
 rime=${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/rime
 mkdir -p "$cfg" "$rime"
 backup=$(mktemp -d "$cfg/backup.XXXXXXXX")
 echo "备份目录 $backup"
-cp -a "${XDG_CONFIG_HOME:-$HOME/.config}/kwinrc" "$backup/" 2>/dev/null || true
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+for file in "$cfg/profile" "$rime/default.custom.yaml" "$config/environment.d/90-cachyos-fcitx5.conf" "$HOME/.xprofile"; do
+  if [[ -f $file ]]; then cp -L -- "$file" "$backup/"; fi
+done
+if [[ $session == wayland && ${desktop,,} =~ (kde|plasma) ]] && command -v kwriteconfig6 >/dev/null; then
+  if [[ -f $config/kwinrc ]]; then cp -L "$config/kwinrc" "$backup/"; fi
+  kwriteconfig6 --file kwinrc --group Wayland --key InputMethod /usr/share/applications/org.fcitx.Fcitx5.desktop
+else
+  echo "使用 Fcitx5 软件包自带的 XDG 自启动项。若窗口管理器不支持 XDG 自启动，请在其启动配置中运行 fcitx5 -d。"
+fi
+mkdir -p "$config/environment.d"
+{
+  echo 'XMODIFIERS=@im=fcitx'
+  if [[ $session == x11 || ${desktop,,} =~ (gnome|ubuntu:gnome) ]]; then
+    echo 'GTK_IM_MODULE=fcitx'
+    echo 'QT_IM_MODULE=fcitx'
+  elif [[ $session == wayland && ! ${desktop,,} =~ (kde|plasma) ]]; then
+    echo 'QT_IM_MODULE=fcitx'
+  fi
+} > "$config/environment.d/90-cachyos-fcitx5.conf"
+if [[ $session == x11 ]] && ! grep -qsFx '# CachyOS Fcitx5 (X11)' "$HOME/.xprofile"; then
+  printf '\n%s\n' '# CachyOS Fcitx5 (X11)' >> "$HOME/.xprofile"
+  echo 'export XMODIFIERS=@im=fcitx GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx' >> "$HOME/.xprofile"
+fi
 if pgrep -u "$UID" -x fcitx5 >/dev/null; then
   fcitx5-remote -e
   sleep 2
   if pgrep -u "$UID" -x fcitx5 >/dev/null; then echo '请退出 Fcitx5 后重试'; exit 1; fi
 fi
-for file in "$cfg/profile" "$rime/default.custom.yaml"; do
-  if [[ -f $file ]]; then cp -a "$file" "$backup/"; fi
-done
-kwriteconfig6 --file kwinrc --group Wayland --key InputMethod /usr/share/applications/org.fcitx.Fcitx5.desktop
 cat > "$cfg/profile" <<'PROFILE'
 [Groups/0]
 Name=Default
