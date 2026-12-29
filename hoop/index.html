@@ -202,6 +202,14 @@ h1,h2,h3,p{padding:0;margin:0}
 
 .result .stamp{font-size:18rem}.result .target{font-size:12rem;color:#835e32;margin-bottom:8rem}.medals{display:flex;align-items:center;justify-content:center;gap:9rem;margin-bottom:12rem}.medals span{font-size:12rem;min-width:68rem;border-radius:20rem;color:#95836d;border:1rem dashed #cfb790;padding:3rem 8rem}.medals span.won{color:#bd482d;border:1.5rem solid #d96847;background:#fff2cc;transform:rotate(-4deg)}.medals span.won:nth-child(2){transform:rotate(2deg)}.stats{margin-bottom:9rem}.result{padding-top:22rem;padding-bottom:16rem}.result h1{font-size:36rem}.result .hero{height:min(105rem,14vh)}
 
+.kitten{object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 2rem 2rem #2a1a173d)}
+.route .kitten{position:absolute;right:32rem;bottom:5rem;width:71rem;height:70%}
+.welcome{position:absolute;inset:6% 15% 2% 5%;display:flex;align-items:end;justify-content:center}
+.welcome .kitten{height:95%;width:33%;animation:greet .44s ease-out both}
+.welcome .kitten:nth-child(2){animation-delay:.11s;height:88%}
+.welcome .kitten:nth-child(3){animation-delay:.22s}
+@keyframes greet{0%{opacity:0;transform:translateY(8rem)}55%{transform:translateY(-5rem)}100%{opacity:1;transform:translateY(0)}}
+
 #wait{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0c394ade;color:#fff9db;padding:10rem 22rem;border-radius:40rem;font-size:16rem}</style>
 </head>
 <body>
@@ -212,7 +220,7 @@ h1,h2,h3,p{padding:0;margin:0}
 <div id="toast" aria-live="polite"></div>
 </main>
 <noscript>请用支持 JavaScript 的浏览器打开。</noscript>
-<script>const SRC={"cover":"assets/cover.webp","day":"assets/day.webp","ground":"assets/ground.webp","night":"assets/night.webp","props":"assets/props.webp","sunset":"assets/sunset.webp"},AMBIENT="assets/lane.mp3";
+<script>const SRC={"cover":"assets/cover.webp","day":"assets/day.webp","ground":"assets/ground.webp","night":"assets/night.webp","props":"assets/props.webp","sunset":"assets/sunset.webp","cat0":"assets/cat0.webp","cat1":"assets/cat1.webp","cat2":"assets/cat2.webp"},AMBIENT="assets/lane.mp3";
 'use strict';
 const $=q=>document.querySelector(q),canvas=$('#game'),ctx=canvas.getContext('2d',{alpha:false}),layer=$('#layer'),scr=$('#screen'),BG=$('#surround');
 let W=390,H=780,scale=1,pr=2,topSafe=0,mode='load',s=null,t=0,prev=0,images={},tex=[],back={},selected=0,fx=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -316,10 +324,13 @@ function help(){
  '<div><i>稳</i><span><strong>守住三颗心</strong>撞石、失速或带钩过蓝线都会掉心。第一条路的第一段蓝线可以试错。</span></div></div>'+
  '<p class="note">电脑可用鼠标拖动，或按住空格配合 ← →。<br>按 Esc 暂停。</p>'+btn('ready','去试试','big'));
 }
+function kitten(i){
+ return '<img class="kitten" alt="'+['绿眼睛的银白长毛猫','举爪的炭灰猫','圆脸的蓝灰猫'][i]+'" src="'+SRC['cat'+i]+'">'
+}
 function routes(){
  mode='routes';layer.innerHTML=paper(cross+'<h1>今天走哪条路？</h1><p>到家、瓶盖达标、接环全完美，各得一枚章。</p><div class="rows">'+R.map((r,i)=>{
   let rec=data.results[i];
-  return btn('road'+i,'<small>'+by(i+1)+'　'+r.tag+' · '+r.length+' 米</small><b>'+r.name+'</b><span>'+r.subtitle+'</span><em>'+(rec.done?'印章 '+(1+(rec.caps>=r.need)+(rec.perfect>=r.zones.length))+'/3 · '+rec.score+' 分':'还没到家')+'</em><div class="chev">'+ico('more')+'</div>','route '+(i===data.route?'chosen':''))
+  return btn('road'+i,'<small>'+by(i+1)+'　'+r.tag+' · '+r.length+' 米</small><b>'+r.name+'</b><span>'+r.subtitle+'</span><em>'+(rec.done?'印章 '+(1+(rec.caps>=r.need)+(rec.perfect>=r.zones.length))+'/3 · '+rec.score+' 分':'还没到家')+'</em>'+kitten(i)+'<div class="chev">'+ico('more')+'</div>','route '+(i===data.route?'chosen':''))
  }).join('')+'</div><p class="tiny">'+(stored?'成绩保存在本机':'当前环境仅保存本次成绩')+'</p>','routeSet');
  document.querySelectorAll('.route').forEach((b,i)=>b.style.backgroundImage='linear-gradient(90deg,#06273fbb,#103f5122 87%),url('+SRC[R[i].image]+')');
 }
@@ -351,7 +362,7 @@ function finish(win){
  const copy=win?(s.perfect===r.zones.length?(s.cap>=r.need?'瓶盖和接环都达标！\n'+r.story:'所有蓝线都接稳了！再捡 '+(r.need-s.cap)+' 枚瓶盖就能集齐三枚印章。'):'再接准 '+(r.zones.length-s.perfect)+' 次，就能拿到巧手章。\n看到「接住」后尽快按下。'):s.reason;
  const next=win&&s.id<2;
  let medals=win?1+(s.cap>=r.need)+(s.perfect===r.zones.length):0;
- layer.innerHTML=paper('<h3>'+r.name+'　·　'+(win?(fresh?'个人最佳':'顺利抵达'):'滚了 '+Math.floor(s.d)+' 米')+'</h3><h1>'+(win?'到家啦！':'铁环倒啦')+'</h1><p>'+score+' 分　·　最长连收 '+s.top+' 枚</p><div class="hero"><div class="stamp">'+(win?medals+' 枚章':'再来')+'</div></div><div class="stats"><div><b>'+Math.floor(s.d)+'</b>路程 / 米</div><div><b>'+s.cap+' / '+r.need+'</b>瓶盖目标</div><div><b>'+s.perfect+' / '+r.zones.length+'</b>完美接环</div></div><div class="medals">'+['到家章','瓶盖章','巧手章'].map((v,i)=>'<span class="'+(win&&[true,s.cap>=r.need,s.perfect===r.zones.length][i]?'won':'')+'">'+v+'</span>').join('')+'</div><div class="note">'+copy+'</div>'+btn(next?'next':'retry',next?'下一站　'+R[s.id+1].name:'再滚一次','big')+'<div class="pauseBtns">'+btn('home',ico('home')+'首页','textbtn')+btn(next?'retry':'routes',next?ico('again')+'再滚一次':ico('map')+'选路','textbtn')+btn('skins','换铁环','textbtn')+'</div>','result');
+ layer.innerHTML=paper('<h3>'+r.name+'　·　'+(win?(fresh?'个人最佳':'顺利抵达'):'滚了 '+Math.floor(s.d)+' 米')+'</h3><h1>'+(win?'到家啦！':'铁环倒啦')+'</h1><p>'+score+' 分　·　最长连收 '+s.top+' 枚</p><div class="hero"><div class="welcome">'+(win?[0,1,2].map(kitten).join(''):kitten(s.id))+'</div><div class="stamp">'+(win?medals+' 枚章':'再来')+'</div></div><div class="stats"><div><b>'+Math.floor(s.d)+'</b>路程 / 米</div><div><b>'+s.cap+' / '+r.need+'</b>瓶盖目标</div><div><b>'+s.perfect+' / '+r.zones.length+'</b>完美接环</div></div><div class="medals">'+['到家章','瓶盖章','巧手章'].map((v,i)=>'<span class="'+(win&&[true,s.cap>=r.need,s.perfect===r.zones.length][i]?'won':'')+'">'+v+'</span>').join('')+'</div><div class="note">'+copy+'</div>'+btn(next?'next':'retry',next?'下一站　'+R[s.id+1].name:'再滚一次','big')+'<div class="pauseBtns">'+btn('home',ico('home')+'首页','textbtn')+btn(next?'retry':'routes',next?ico('again')+'再滚一次':ico('map')+'选路','textbtn')+btn('skins','换铁环','textbtn')+'</div>','result');
  $('.result .hero').style.backgroundImage='url('+SRC[r.image]+')';
 }
 layer.addEventListener('click',e=>{
@@ -697,7 +708,7 @@ function land(c){
   step=q<.41?1:q<.89?2:3;
   let z=FL*(1/q-1),hh=FL*step/(span*q*q),u=((z+s.d)*46)%1680;
   let x=center(q),v=capX*q,ww=v*2;
-  let off=(u+hh*46)%1680,sY=Math.max(0,1679-off),sh=Math.min(1680-sY,Math.max(1,hh*46+.3));
+  let off=(1680+u+hh*46)%1680,sY=Math.max(0,1679-off),sh=Math.min(1680-sY,Math.max(1,hh*46+.3));
   if(q<.34){
    let a=clamp((q-.026)/.26),actual=clamp((q-.16)/.16);
    c.globalAlpha=a;
@@ -798,6 +809,21 @@ function rock(c,x,y,q){
  curve(c,'M10 -12 L19 -26 L28 -17 L34 -4 L20 -7Z','#8c7265');curve(c,'M-43 5 L-41 -4 L-34 -10 L-24 -8 L-19 4Z','#8e7458','#6e4e3f',1.6);
  line(c,-39,-4,-30,-7,'#d9b48a',2);line(c,-13,-30,4,-31,'#fff0bc',2.5);
  c.restore()
+}
+function roadsideCats(c){
+ // The cats stay on the verge and never take part in collisions.
+ const cat=images['cat'+s.id];
+ if(!cat)return;
+ for(let i=0;i<3;i++){
+  const d=[2.65,s.def.length*.405,s.def.length-14][i]-s.d;
+  if(d< -1.25||d>16)continue;
+  const p=proj(d),side=(s.id+i)%2?1:-1,x=p.x+side*224*p.q;
+  const h=113*p.q,w=h*cat.width/cat.height;
+  c.save();c.globalAlpha=clamp((16-d)/6);
+  ellipse(c,x,p.y,44*p.q,7*p.q,'#43241564');
+  c.drawImage(cat,x-w/2,p.y-h,w,h);
+  c.restore()
+ }
 }
 function objects(c){
  let end=s.def.length-s.d;
@@ -924,7 +950,7 @@ function render(){
  if(s&&['ready','run','pause','result','fall'].includes(mode)){
   c.save();
   if(s.bump>.01&&!reduced&&mode==='run'){c.translate(195,H*.51);c.scale(1+s.bump*.055,1+s.bump*.055);c.translate(-195+sin(s.time*75)*s.bump*9,-H*.51+cos(s.time*81)*s.bump*8)}
-  land(c);props(c);objects(c);air(c);player(c);drawFX(c);c.restore();
+  land(c);props(c);roadsideCats(c);objects(c);air(c);player(c);drawFX(c);c.restore();
   HUD(c)
  }else if(images.cover)menu(c);
  c.restore()
