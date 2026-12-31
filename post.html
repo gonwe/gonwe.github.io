@@ -154,6 +154,11 @@
           mdContent = raw.slice(fmMatch[0].length).trim();
         }
 
+        const st = (fm.status || '').toLowerCase();
+        if (st === 'hidden' || st === 'draft' || st === 'private' || fm.hidden === 'true') {
+          throw new Error('hidden');
+        }
+
         const title = fm.title || slug;
         document.title = title + ' - 清风自鸣';
         document.getElementById('postTitle').textContent = title;

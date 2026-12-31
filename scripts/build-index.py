@@ -82,6 +82,9 @@ def parse_post(path: pathlib.Path) -> dict:
     units = cjk_count + latin_words
     reading_min = max(1, math.ceil(units / 380))
 
+    status = (fm.get("status") or "publish").lower()
+    is_hidden = status in {"hidden", "draft", "private"} or (fm.get("hidden", "").lower() in {"true", "1", "yes"})
+
     return {
         "slug": slug,
         "title": title,
@@ -94,16 +97,22 @@ def parse_post(path: pathlib.Path) -> dict:
         "reading_min": reading_min,
         "url": f"{SITE_URL}/post.html?slug={slug}",
         "markdown_url": f"{SITE_URL}/post/{slug}.md",
+        "_hidden": is_hidden,
         "_body": body,
     }
 
 
 def build_all():
     posts = []
+    hidden_count = 0
     for md in POST_DIR.glob("*.md"):
         if md.stem in SKIP_SLUGS:
             continue
-        posts.append(parse_post(md))
+        p = parse_post(md)
+        if p.get("_hidden"):
+            hidden_count += 1
+            continue
+        posts.append(p)
 
     # Sort newest first, tie-break by numeric slug descending
     def sort_key(p):
@@ -265,7 +274,7 @@ def build_all():
         index_path.write_text(idx_html, encoding="utf-8")
 
     print(
-        f"Built {len(posts)} posts | "
+        f"Built {len(posts)} public posts (hidden={hidden_count}) | "
         f"posts.json={((ROOT / 'posts.json').stat().st_size)//1024}KB | "
         f"llms.txt={((ROOT / 'llms.txt').stat().st_size)//1024}KB | "
         f"llms-full.txt={((ROOT / 'llms-full.txt').stat().st_size)//1024}KB"
