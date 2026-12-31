@@ -60,9 +60,9 @@
 
   <!-- Stats -->
   <div class="flex flex-wrap gap-6 mt-10 pt-10 border-t border-base-200/60">
-    <div><span class="stat-num text-base-content">94</span><span class="text-sm text-base-content/40 ml-1.5">篇文章</span></div>
-    <div><span class="stat-num text-base-content">5</span><span class="text-sm text-base-content/40 ml-1.5">个分类</span></div>
-    <div><span class="stat-num text-base-content">2024–2022</span><span class="text-sm text-base-content/40 ml-1.5">年份跨度</span></div>
+    <div><span class="stat-num text-base-content">100</span><span class="text-sm text-base-content/40 ml-1.5">篇文章</span></div>
+    <div><span class="stat-num text-base-content">6</span><span class="text-sm text-base-content/40 ml-1.5">个分类</span></div>
+    <div><span class="stat-num text-base-content">2026–2022</span><span class="text-sm text-base-content/40 ml-1.5">年份跨度</span></div>
   </div>
 </section>
 
@@ -70,10 +70,40 @@
 <main class="max-w-4xl mx-auto px-6 pb-20">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
     <h2 class="text-lg font-bold text-base-content">全部文章</h2>
-    <div class="flex flex-wrap gap-1.5"><span class="badge badge-soft badge-sm">TypeScript</span><span class="badge badge-soft badge-sm">前端开发</span><span class="badge badge-soft badge-sm">学习笔记</span><span class="badge badge-soft badge-sm">教程·资源</span><span class="badge badge-soft badge-sm">服务端开发</span></div>
+    <div id="catBar" class="flex flex-wrap gap-1.5"><button type="button" data-cat="" class="badge badge-primary badge-sm cursor-pointer">全部</button><button type="button" data-cat="Linux 折腾" class="badge badge-soft badge-sm cursor-pointer">Linux 折腾</button><button type="button" data-cat="TypeScript" class="badge badge-soft badge-sm cursor-pointer">TypeScript</button><button type="button" data-cat="前端开发" class="badge badge-soft badge-sm cursor-pointer">前端开发</button><button type="button" data-cat="学习笔记" class="badge badge-soft badge-sm cursor-pointer">学习笔记</button><button type="button" data-cat="教程·资源" class="badge badge-soft badge-sm cursor-pointer">教程·资源</button><button type="button" data-cat="服务端开发" class="badge badge-soft badge-sm cursor-pointer">服务端开发</button></div>
   </div>
-  <div class="space-y-0.5">
+  <div id="postList" class="space-y-0.5">
     
+    <a href="/post.html?slug=246" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-31</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">把闲置 Android 手机压榨到极致：Linux 监控副屏、PipeWire 虚拟麦与 KDE 通知镜像实战</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">Linux 折腾</span>
+    </a>
+    <a href="/post.html?slug=245" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-29</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">CachyOS / Arch Linux + KDE Plasma 6 装机笔记：Fcitx5 雾凇拼音、NVIDIA Wayland 与 Tailscale</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">Linux 折腾</span>
+    </a>
+    <a href="/post.html?slug=244" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-22</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">在 KDE Plasma 6 面板实时监控 AI 编程额度：本地零遥测插件开发笔记</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">Linux 折腾</span>
+    </a>
+    <a href="/post.html?slug=243" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-16</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">Svelte 5 Runes 组件库工程化实践：脱离传统框架依赖与接入 llms.txt</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">前端开发</span>
+    </a>
+    <a href="/post.html?slug=242" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-12</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">Linux Wayland 下用 Tauri v2 封装网页应用并自动发布 AUR 踩坑录</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">Linux 折腾</span>
+    </a>
+    <a href="/post.html?slug=241" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
+      <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">26-12-08</span>
+      <span class="font-medium truncate group-hover:text-primary transition-colors">小米电视重启后网络 ADB 失效：无需 Root 的开机自愈方案</span>
+      <span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/50 font-medium">教程·资源</span>
+    </a>
     <a href="/post.html?slug=240" class="group flex items-center gap-3 px-5 py-3 -mx-5 rounded-xl hover:bg-base-200/70 transition-all duration-200">
       <span class="text-[11px] text-base-content/30 w-16 shrink-0 text-right font-mono">24-12-25</span>
       <span class="font-medium truncate group-hover:text-primary transition-colors">Winget 新手使用指南</span>
@@ -553,5 +583,28 @@
     © 2020 – 2026 Gonwe
   </div>
 </footer>
+
+<script>
+(() => {
+  const bar = document.getElementById('catBar');
+  const list = document.getElementById('postList');
+  if (!bar || !list) return;
+  const items = [...list.querySelectorAll('a')];
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    bar.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('badge-primary', b === btn);
+      b.classList.toggle('badge-soft', b !== btn);
+    });
+    items.forEach(a => {
+      const spans = a.querySelectorAll('span');
+      const itemCat = spans[2] ? spans[2].textContent.trim() : '';
+      a.style.display = (!cat || itemCat === cat) ? '' : 'none';
+    });
+  });
+})();
+</script>
 
 </body></html>
