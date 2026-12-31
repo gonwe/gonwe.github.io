@@ -2,8 +2,8 @@
   "site": "清风自鸣",
   "subtitle": "个人技术备忘与日常折腾记录",
   "url": "https://gonwe.cn",
-  "generated_at": "2026-12-31T02:23:14Z",
-  "total": 24,
+  "generated_at": "2026-12-31T02:26:05Z",
+  "total": 32,
   "years": [
     "2026",
     "2024",
@@ -16,16 +16,20 @@
       "count": 8
     },
     {
+      "name": "前端开发",
+      "count": 13
+    },
+    {
       "name": "Linux 折腾",
       "count": 6
     },
     {
-      "name": "前端开发",
-      "count": 7
+      "name": "服务端开发",
+      "count": 4
     },
     {
-      "name": "服务端开发",
-      "count": 3
+      "name": "随笔",
+      "count": 1
     }
   ],
   "posts": [
@@ -41,6 +45,19 @@
       "reading_min": 1,
       "url": "https://gonwe.cn/post.html?slug=250",
       "markdown_url": "https://gonwe.cn/post/250.md"
+    },
+    {
+      "slug": "248",
+      "title": "零构建静态博客改造备忘：纯 CSS、Marked.js 与 llms.txt",
+      "date": "2026-12-31",
+      "short_date": "26-12-31",
+      "year": "2026",
+      "category": "前端开发",
+      "excerpt": "以前用过 Typecho 和 Gridea，换机器维护环境比较麻烦，后来把 gonwe.cn（清风自鸣）改成了托管在 GitHub Pages 的轻量纯静态结构。最近又去掉了浏览器端运行时的 Tailwind / DaisyUI CDN，补…",
+      "chars": 737,
+      "reading_min": 2,
+      "url": "https://gonwe.cn/post.html?slug=248",
+      "markdown_url": "https://gonwe.cn/post/248.md"
     },
     {
       "slug": "246",
@@ -108,19 +125,6 @@
       "markdown_url": "https://gonwe.cn/post/243.md"
     },
     {
-      "slug": "248",
-      "title": "单 HTML + Marked.js 静态博客改造记录",
-      "date": "2026-12-14",
-      "short_date": "26-12-14",
-      "year": "2026",
-      "category": "前端开发",
-      "excerpt": "以前用过 Typecho 和 Gridea，换机器维护环境太麻烦，后来把 gonwe.cn 改成了托管在 GitHub Pages 的零构建纯静态结构，记一下几个要点以免以后改页面踩坑。 新增文章只需要往 post/ 加一个 .md 文件，…",
-      "chars": 327,
-      "reading_min": 1,
-      "url": "https://gonwe.cn/post.html?slug=248",
-      "markdown_url": "https://gonwe.cn/post/248.md"
-    },
-    {
       "slug": "242",
       "title": "Linux Wayland 下 Tauri v2 网页封装与 AUR 打包踩坑备忘",
       "date": "2026-12-12",
@@ -160,6 +164,19 @@
       "markdown_url": "https://gonwe.cn/post/247.md"
     },
     {
+      "slug": "240",
+      "title": "Winget 新手使用指南",
+      "date": "2024-12-25",
+      "short_date": "24-12-25",
+      "year": "2024",
+      "category": "前端开发",
+      "excerpt": "Winget（Windows Package Manager）是微软为 Windows 提供的一个命令行工具，旨在简化软件的安装、更新和卸载。它可以帮助你通过命令行轻松管理你的程序。本文将为你详细介绍 Winget 的安装、配置、常用命令以…",
+      "chars": 1388,
+      "reading_min": 4,
+      "url": "https://gonwe.cn/post.html?slug=240",
+      "markdown_url": "https://gonwe.cn/post/240.md"
+    },
+    {
       "slug": "199",
       "title": "Windows11 LTSC 无法访问 局域网服务器共享文件 解决方法",
       "date": "2024-12-04",
@@ -197,6 +214,19 @@
       "reading_min": 4,
       "url": "https://gonwe.cn/post.html?slug=227",
       "markdown_url": "https://gonwe.cn/post/227.md"
+    },
+    {
+      "slug": "225",
+      "title": "Bun 简单上手教程",
+      "date": "2024-05-28",
+      "short_date": "24-05-28",
+      "year": "2024",
+      "category": "前端开发",
+      "excerpt": "Bun 是一款新的 JavaScript 运行时环境，与 Node.js 有一些明显的不同和优势。以下是一篇简单的 Bun 上手教程，包含了 Bun 和 Node.js 的比较、Bun 的优势、使用方法以及如何在现有的 Node.js 项目…",
+      "chars": 1093,
+      "reading_min": 3,
+      "url": "https://gonwe.cn/post.html?slug=225",
+      "markdown_url": "https://gonwe.cn/post/225.md"
     },
     {
       "slug": "224",
@@ -277,6 +307,32 @@
       "markdown_url": "https://gonwe.cn/post/120.md"
     },
     {
+      "slug": "105",
+      "title": "ES13（ES2022）中11个新特性解读",
+      "date": "2022-08-24",
+      "short_date": "22-08-24",
+      "year": "2022",
+      "category": "前端开发",
+      "excerpt": "与其他大多数编程语言一样，JavaScript 也在不断发展中，每年都会增加很多新特性和功能来变得更强大，让开发人员能够编写更富有表现力和更简洁的代码。 让我们了解一下ECMAScript 2022 ES13中添加的最新特性，并查看它们的使…",
+      "chars": 2009,
+      "reading_min": 6,
+      "url": "https://gonwe.cn/post.html?slug=105",
+      "markdown_url": "https://gonwe.cn/post/105.md"
+    },
+    {
+      "slug": "98",
+      "title": "JavaScript代码整洁（ Clean Coding ）最佳实践",
+      "date": "2022-08-18",
+      "short_date": "22-08-18",
+      "year": "2022",
+      "category": "前端开发",
+      "excerpt": "所谓的clean code 字面上就是整洁代码的含义，落实到我们工程师日常coding中就是如何写出看上去干净、逻辑清晰、有一定抽象能力扩展性好的代码。写的代码是方便和同事协作开发，不单单是为机器编写，所有，代码尽可能让人容易理解。 这些文…",
+      "chars": 1380,
+      "reading_min": 4,
+      "url": "https://gonwe.cn/post.html?slug=98",
+      "markdown_url": "https://gonwe.cn/post/98.md"
+    },
+    {
       "slug": "95",
       "title": "Vite + Vue3  中实现自动化引入文件",
       "date": "2022-08-11",
@@ -290,6 +346,19 @@
       "markdown_url": "https://gonwe.cn/post/95.md"
     },
     {
+      "slug": "90",
+      "title": "NPM和Yarn使用指南",
+      "date": "2022-07-19",
+      "short_date": "22-07-19",
+      "year": "2022",
+      "category": "服务端开发",
+      "excerpt": "NPM（node package manager），是Node.js的包管理工具，通常称为node包管理器，已经集成了nodejs安装包中。在npm从从5.2版开始，增加了 npx 命令解决的主要问题，就是调用项目内部安装的模块，很多工具不…",
+      "chars": 740,
+      "reading_min": 2,
+      "url": "https://gonwe.cn/post.html?slug=90",
+      "markdown_url": "https://gonwe.cn/post/90.md"
+    },
+    {
       "slug": "74",
       "title": "Scoop 包管理工具使用指南",
       "date": "2022-07-18",
@@ -301,6 +370,45 @@
       "reading_min": 5,
       "url": "https://gonwe.cn/post.html?slug=74",
       "markdown_url": "https://gonwe.cn/post/74.md"
+    },
+    {
+      "slug": "72",
+      "title": "版本控制 - Git使用指南",
+      "date": "2022-07-15",
+      "short_date": "22-07-15",
+      "year": "2022",
+      "category": "前端开发",
+      "excerpt": "您可以从官方网站下载并安装Git。 如果您在Windows上使用它，请确保将Git添加到环境变量Path中。 如果有安装Scoop，您可以使用以下命令直接从终端安装它： 安装完成后，您可以通过执行以下命令来检查Git是否安装正确： 如果您获…",
+      "chars": 2579,
+      "reading_min": 7,
+      "url": "https://gonwe.cn/post.html?slug=72",
+      "markdown_url": "https://gonwe.cn/post/72.md"
+    },
+    {
+      "slug": "62",
+      "title": "TypeScript 代码规范",
+      "date": "2022-07-11",
+      "short_date": "22-07-11",
+      "year": "2022",
+      "category": "前端开发",
+      "excerpt": "1. 使用 PascalCase 为类型、枚举类型命名 2. 使用 UPPERCASE 为常量和枚举值命名 3. 使用 camelCase 为函数命名 4. 使用 camelCase 为属性或本地变量命名 5. 不要为私有属性名添加前缀，如…",
+      "chars": 624,
+      "reading_min": 2,
+      "url": "https://gonwe.cn/post.html?slug=62",
+      "markdown_url": "https://gonwe.cn/post/62.md"
+    },
+    {
+      "slug": "35",
+      "title": "前端项目中运行 npm run xxx 或者 yarn run xxx 的时候发生了什么？",
+      "date": "2022-06-07",
+      "short_date": "22-06-07",
+      "year": "2022",
+      "category": "随笔",
+      "excerpt": "NPM，Node Package Manager的缩写，也就是“节点的包管理器”。 顾名思义，npm是一个软件包管理器，主要进行Javascript的包管理。通过npm，我们可以很方便地进行Javascript包的下载、升级，我们也可以把我…",
+      "chars": 800,
+      "reading_min": 3,
+      "url": "https://gonwe.cn/post.html?slug=35",
+      "markdown_url": "https://gonwe.cn/post/35.md"
     },
     {
       "slug": "18",

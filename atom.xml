@@ -16,6 +16,14 @@
     <summary>把自用小工具转成公开仓库前，每次容易漏掉的一些排查项记在这里，以后公开新项目前照着扫一遍。 1. 旧构建错误日志：如 yarn-error.log、npm-debug.log，里面常带着本机 PATH 和完整用户目录路径； 2. 包元信息里…</summary>
   </entry>
   <entry>
+    <title>零构建静态博客改造备忘：纯 CSS、Marked.js 与 llms.txt</title>
+    <id>https://gonwe.cn/post.html?slug=248</id>
+    <link href="https://gonwe.cn/post.html?slug=248"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>以前用过 Typecho 和 Gridea，换机器维护环境比较麻烦，后来把 gonwe.cn（清风自鸣）改成了托管在 GitHub Pages 的轻量纯静态结构。最近又去掉了浏览器端运行时的 Tailwind / DaisyUI CDN，补…</summary>
+  </entry>
+  <entry>
     <title>旧 Android 手机作 Linux 副屏与虚拟麦备忘</title>
     <id>https://gonwe.cn/post.html?slug=246</id>
     <link href="https://gonwe.cn/post.html?slug=246"/>
@@ -56,14 +64,6 @@
     <summary>整理个人练习项目 svelte-dashboard-ui 和静态模板 svelte-corp-site 时记的一些 Svelte 5 写法与打包备忘。 - 外部可双向绑定的属性统一用 $bindable，比旧语法更清楚； - 用 Snipp…</summary>
   </entry>
   <entry>
-    <title>单 HTML + Marked.js 静态博客改造记录</title>
-    <id>https://gonwe.cn/post.html?slug=248</id>
-    <link href="https://gonwe.cn/post.html?slug=248"/>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <category term="前端开发"/>
-    <summary>以前用过 Typecho 和 Gridea，换机器维护环境太麻烦，后来把 gonwe.cn 改成了托管在 GitHub Pages 的零构建纯静态结构，记一下几个要点以免以后改页面踩坑。 新增文章只需要往 post/ 加一个 .md 文件，…</summary>
-  </entry>
-  <entry>
     <title>Linux Wayland 下 Tauri v2 网页封装与 AUR 打包踩坑备忘</title>
     <id>https://gonwe.cn/post.html?slug=242</id>
     <link href="https://gonwe.cn/post.html?slug=242"/>
@@ -88,6 +88,14 @@
     <summary>几台自用 Linux 机器同步配置时，不想维护一堆软链接，改用 Git Bare Repo 直接把 $HOME 当工作树，记一下初始化、分层和还原命令。 关键是最后一句 showUntrackedFiles no，不然 dotfiles s…</summary>
   </entry>
   <entry>
+    <title>Winget 新手使用指南</title>
+    <id>https://gonwe.cn/post.html?slug=240</id>
+    <link href="https://gonwe.cn/post.html?slug=240"/>
+    <updated>2024-12-25T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>Winget（Windows Package Manager）是微软为 Windows 提供的一个命令行工具，旨在简化软件的安装、更新和卸载。它可以帮助你通过命令行轻松管理你的程序。本文将为你详细介绍 Winget 的安装、配置、常用命令以…</summary>
+  </entry>
+  <entry>
     <title>Windows11 LTSC 无法访问 局域网服务器共享文件 解决方法</title>
     <id>https://gonwe.cn/post.html?slug=199</id>
     <link href="https://gonwe.cn/post.html?slug=199"/>
@@ -110,6 +118,14 @@
     <updated>2024-06-14T00:00:00Z</updated>
     <category term="教程·资源"/>
     <summary>前几天在整理电脑文件驱动时发现官网有BIOS更新，心血来潮想着把BIOS升级了，于是在官网下载了升级文件，结果升级完成重启后黑屏，无法进入任何BIOS，显示器也无法显示任何信息，等了十几分钟依旧不行，加上我的电源线是65W的PD，所以我怀疑…</summary>
+  </entry>
+  <entry>
+    <title>Bun 简单上手教程</title>
+    <id>https://gonwe.cn/post.html?slug=225</id>
+    <link href="https://gonwe.cn/post.html?slug=225"/>
+    <updated>2024-05-28T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>Bun 是一款新的 JavaScript 运行时环境，与 Node.js 有一些明显的不同和优势。以下是一篇简单的 Bun 上手教程，包含了 Bun 和 Node.js 的比较、Bun 的优势、使用方法以及如何在现有的 Node.js 项目…</summary>
   </entry>
   <entry>
     <title>让网站支持PWA（Progressive Web App）</title>
@@ -160,6 +176,22 @@
     <summary>Cron表达式是一个具有时间含义的字符串，字符串以56个空格隔开，分为67个域，格式为X X X X X X X。其中X是一个域的占位符。最后一个代表年份的域非必须，可省略。单个域有多个取值时，使用半角逗号,隔开取值。每个域可以是确定的取值…</summary>
   </entry>
   <entry>
+    <title>ES13（ES2022）中11个新特性解读</title>
+    <id>https://gonwe.cn/post.html?slug=105</id>
+    <link href="https://gonwe.cn/post.html?slug=105"/>
+    <updated>2022-08-24T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>与其他大多数编程语言一样，JavaScript 也在不断发展中，每年都会增加很多新特性和功能来变得更强大，让开发人员能够编写更富有表现力和更简洁的代码。 让我们了解一下ECMAScript 2022 ES13中添加的最新特性，并查看它们的使…</summary>
+  </entry>
+  <entry>
+    <title>JavaScript代码整洁（ Clean Coding ）最佳实践</title>
+    <id>https://gonwe.cn/post.html?slug=98</id>
+    <link href="https://gonwe.cn/post.html?slug=98"/>
+    <updated>2022-08-18T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>所谓的clean code 字面上就是整洁代码的含义，落实到我们工程师日常coding中就是如何写出看上去干净、逻辑清晰、有一定抽象能力扩展性好的代码。写的代码是方便和同事协作开发，不单单是为机器编写，所有，代码尽可能让人容易理解。 这些文…</summary>
+  </entry>
+  <entry>
     <title>Vite + Vue3  中实现自动化引入文件</title>
     <id>https://gonwe.cn/post.html?slug=95</id>
     <link href="https://gonwe.cn/post.html?slug=95"/>
@@ -168,35 +200,11 @@
     <summary>Vite 支持使用特殊的 import.meta.glob 函数从文件系统导入多个模块： 以上将会被转译为下面的样子： 你可以遍历 modules 对象的 key 值来访问相应的模块： 匹配到的文件默认是懒加载的，通过动态导入实现，并会在构…</summary>
   </entry>
   <entry>
-    <title>Scoop 包管理工具使用指南</title>
-    <id>https://gonwe.cn/post.html?slug=74</id>
-    <link href="https://gonwe.cn/post.html?slug=74"/>
-    <updated>2022-07-18T00:00:00Z</updated>
-    <category term="教程·资源"/>
-    <summary>Scoop是一个 Win­dows 包管理工具，类似于 De­bian 的 apt、ma­cOS 的 homebrew。它由开源社区驱动，体验可能是是目前所有 Win­dows 包管理工具中最好的。对开发者来说，包管理器能非常方便的部署开发…</summary>
-  </entry>
-  <entry>
-    <title>vscode使用editorconfig插件以及常用.editorconfig配置文件</title>
-    <id>https://gonwe.cn/post.html?slug=18</id>
-    <link href="https://gonwe.cn/post.html?slug=18"/>
-    <updated>2022-05-09T00:00:00Z</updated>
-    <category term="前端开发"/>
-    <summary>EditorConfig和Prettier一样，都是用来配置格式化你的代码的，这个格式化代码，要和你lint配置相符！否则会出现你格式化代码以后，却不能通过你的代码校验工具的检验 EditorConfig 文件中的设置用于在基本代码库中维持…</summary>
-  </entry>
-  <entry>
-    <title>彻底解决断开连接的网络驱动器的问题</title>
-    <id>https://gonwe.cn/post.html?slug=5</id>
-    <link href="https://gonwe.cn/post.html?slug=5"/>
-    <updated>2022-04-22T00:00:00Z</updated>
-    <category term="前端开发"/>
-    <summary>每次打开我的电脑,出现的几个盘符,删除不掉也无法断开,很是烦人 点右键断开连接 出现提示: 此网络连接不存在 找到有LanmanRedirector字段的,比如 这行 H: — \Device\LanmanRedirector\;H:000…</summary>
-  </entry>
-  <entry>
-    <title>Linux 服务器运行指南</title>
-    <id>https://gonwe.cn/post.html?slug=3</id>
-    <link href="https://gonwe.cn/post.html?slug=3"/>
-    <updated>2022-04-22T00:00:00Z</updated>
+    <title>NPM和Yarn使用指南</title>
+    <id>https://gonwe.cn/post.html?slug=90</id>
+    <link href="https://gonwe.cn/post.html?slug=90"/>
+    <updated>2022-07-19T00:00:00Z</updated>
     <category term="服务端开发"/>
-    <summary>如果在终端不能粘贴命令，需要使用 Shift + Insert 粘贴 systemctl是 Systemd 的主命令，用于管理系统。</summary>
+    <summary>NPM（node package manager），是Node.js的包管理工具，通常称为node包管理器，已经集成了nodejs安装包中。在npm从从5.2版开始，增加了 npx 命令解决的主要问题，就是调用项目内部安装的模块，很多工具不…</summary>
   </entry>
 </feed>
