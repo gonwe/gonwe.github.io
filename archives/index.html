@@ -1,53 +1,105 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>归档 - Gonwe</title>
-<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-body{font-family:"Noto Sans SC",sans-serif;letter-spacing:0.01em}
-.bg-mesh{background-color:#fafbfc;background-image:radial-gradient(at 0% 0%,oklch(0.7 0.15 250/0.08) 0px,transparent 50%),radial-gradient(at 100% 100%,oklch(0.7 0.12 200/0.06) 0px,transparent 50%)}
-::selection{background:oklch(0.7 0.15 250/0.2)}
-</style></head>
-<body class="bg-mesh min-h-screen">
-<header class="sticky top-0 z-50 border-b border-transparent" style="backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(250,251,252,0.75)">
-  <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-    <a href="/" class="font-bold text-lg tracking-tight text-base-content">Gonwe</a>
-    <nav class="flex items-center gap-6 text-sm font-medium text-base-content/60">
-      <a href="/" class="hover:text-base-content transition-colors">首页</a>
-      <a href="/archives" class="text-base-content">归档</a>
-    </nav>
-  </div>
-</header>
-<main class="max-w-4xl mx-auto px-6 py-16" id="archives">
-  <h1 class="text-3xl font-black mb-10 tracking-tight">归档</h1>
-  <div id="archiveList" class="space-y-0.5"></div>
-</main>
-<footer class="border-t border-base-200/60">
-  <div class="max-w-4xl mx-auto px-6 py-8 text-center text-sm text-base-content/30">© 2020 – 2026 Gonwe</div>
-</footer>
-<script>
-(async()=>{
-  try {
-    const resp = await fetch("/index.html");
-    const html = await resp.text();
-    const links = [...html.matchAll(/href="\/post\.html\?slug=(\d+)"[^>]*>([\s\S]*?)<\/a>/g)];
-    const posts = links.map(m => {
-      const titleMatch = m[2].match(/font-medium[^>]*>([^<]+)</);
-      const dateMatch = m[2].match(/(?:text-xs|text-\[11px\])[^>]*>([^<]+)</);
-      return { slug: m[1], title: titleMatch ? titleMatch[1].trim() : "", date: dateMatch ? dateMatch[1].trim() : "" };
-    });
-    posts.sort((a,b) => b.date.localeCompare(a.date));
-    let year = "", html2 = "";
-    for (const p of posts) {
-      const y = "20" + p.date.substring(0,2);
-      if (y !== year) { year = y; html2 += `<h2 class="text-xl font-bold mt-10 mb-3 text-base-content/40 first:mt-0">${year}</h2>`; }
-      html2 += `<a href="/post.html?slug=${p.slug}" class="flex items-center justify-between py-2 hover:text-primary transition-colors"><span class="truncate mr-4">${p.title}</span><span class="text-sm text-base-content/30 whitespace-nowrap">${p.date}</span></a>`;
-    }
-    document.getElementById("archiveList").innerHTML = html2;
-  } catch(e) {
-    document.getElementById("archiveList").innerHTML = '<p class="text-base-content/40">加载失败，请返回<a href="/" class="text-primary">首页</a></p>';
-  }
-})();
-</script>
-</body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>归档 - Gonwe</title>
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (AI Index)" href="/llms.txt" />
+  <script>
+    (() => {
+      const m = localStorage.getItem('gonwe_theme');
+      const d = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/blog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>Gonwe</a>
+      <nav class="nav-right">
+        <a href="/" class="nav-link">备忘</a>
+        <a href="/archives/" class="nav-link is-active">归档</a>
+        <a href="/llms.txt" class="nav-link mono-tag">llms.txt</a>
+        <button id="themeBtn" type="button" class="icon-btn" aria-label="切换主题"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main container" style="padding-top:36px">
+    <h1 class="hero-name" style="margin-bottom:6px">归档</h1>
+    <p id="archiveSub" class="hero-desc" style="margin-top:0">按年份整理的全部备忘记录</p>
+    <div id="yearChips" class="year-chips"></div>
+    <div id="archiveList" class="skeleton">加载中...</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2020 – 2026 Gonwe</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/posts.json">posts.json</a>
+        <a href="/atom.xml">atom.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/styles/blog.js"></script>
+  <script>
+    (async () => {
+      const box = document.getElementById('archiveList');
+      const chips = document.getElementById('yearChips');
+      try {
+        const resp = await fetch('/posts.json');
+        const meta = await resp.json();
+        const groups = new Map();
+        for (const p of meta.posts) {
+          if (!groups.has(p.year)) groups.set(p.year, []);
+          groups.get(p.year).push(p);
+        }
+        document.getElementById('archiveSub').textContent = `共 ${meta.total} 篇备忘，跨度 ${meta.years[0]} – ${meta.years[meta.years.length - 1]}`;
+        box.className = '';
+        box.innerHTML = '';
+
+        for (const [year, items] of groups) {
+          const chip = document.createElement('a');
+          chip.href = '#y-' + year;
+          chip.className = 'cat-pill';
+          chip.innerHTML = `${year} <span class="pill-n">${items.length}</span>`;
+          chips.appendChild(chip);
+
+          const sec = document.createElement('section');
+          sec.className = 'year-section';
+          sec.id = 'y-' + year;
+          const h2 = document.createElement('h2');
+          h2.className = 'year-heading';
+          h2.innerHTML = `${year} <span class="year-count">${items.length} 篇</span>`;
+          sec.appendChild(h2);
+
+          const list = document.createElement('div');
+          list.className = 'post-list';
+          for (const p of items) {
+            const a = document.createElement('a');
+            a.href = '/post.html?slug=' + p.slug;
+            a.className = 'post-row';
+            a.innerHTML =
+              `<time class="post-date">${p.date.slice(5)}</time>` +
+              `<span class="post-title"></span>` +
+              `<span class="post-meta-right"><span class="post-cat"></span><span class="post-read">${p.reading_min}m</span></span>`;
+            a.querySelector('.post-title').textContent = p.title;
+            a.querySelector('.post-cat').textContent = p.category;
+            list.appendChild(a);
+          }
+          sec.appendChild(list);
+          box.appendChild(sec);
+        }
+      } catch {
+        box.textContent = '归档加载失败，请返回首页。';
+      }
+    })();
+  </script>
+</body>
+</html>

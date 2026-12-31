@@ -1,12 +1,110 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title id="pageTitle">Gonwe</title>
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title id="pageTitle">Gonwe · 温故而知新</title>
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (AI Index)" href="/llms.txt" />
+  <script>
+    (() => {
+      const m = localStorage.getItem('gonwe_theme');
+      const d = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/blog.css" />
+  <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css" />
+  <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css" disabled />
+</head>
+<body>
+  <div id="readProgress" class="read-progress"></div>
+
+  <header class="site-header">
+    <div class="nav-inner wide">
+      <a href="/" class="brand"><span class="brand-dot"></span>Gonwe</a>
+      <nav class="nav-right">
+        <a href="/" class="nav-link">备忘</a>
+        <a href="/archives/" class="nav-link">归档</a>
+        <a href="/llms.txt" class="nav-link mono-tag" title="供 AI 快速读取全站目录">llms.txt</a>
+        <button id="themeBtn" type="button" class="icon-btn" aria-label="切换主题"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="article-shell">
+      <div class="article-col">
+        <div id="loading" class="skeleton">加载中...</div>
+        <div id="error" class="skeleton" style="display:none">
+          <p>文章未找到</p>
+          <a href="/" class="tool-btn">← 返回首页</a>
+        </div>
+
+        <article id="post" style="display:none">
+          <div class="back-row">
+            <a href="/" class="back-link">← 全部备忘</a>
+            <div class="article-tools">
+              <button id="copyMdBtn" type="button" class="tool-btn" title="复制原始 Markdown 给 AI 或本地保存">复制 Markdown</button>
+              <a id="rawMdLink" href="#" target="_blank" rel="noopener" class="tool-btn">原文件</a>
+            </div>
+          </div>
+
+          <header class="article-header">
+            <h1 id="postTitle" class="article-title"></h1>
+            <div class="article-meta">
+              <time id="postDate"></time>
+              <span class="meta-sep">·</span>
+              <span id="postCat" class="post-cat"></span>
+              <span class="meta-sep">·</span>
+              <span id="postStats"></span>
+            </div>
+          </header>
+
+          <div id="postContent" class="prose"></div>
+          <nav id="postNav" class="post-nav" style="display:none"></nav>
+        </article>
+      </div>
+
+      <aside id="tocAside" class="toc-aside" style="display:none" aria-label="文章目录">
+        <div class="toc-title">目录</div>
+        <ul id="tocList" class="toc-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <div class="fab-group">
+    <button id="fabToc" type="button" class="fab-btn fab-toc">目录</button>
+    <button id="fabTop" type="button" class="fab-btn" aria-label="回到顶部">↑ 顶部</button>
+  </div>
+
+  <div id="tocSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="目录导航">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>文章目录</span>
+        <button id="sheetClose" type="button" class="tool-btn">关闭</button>
+      </div>
+      <ul id="mobileTocList" class="toc-list"></ul>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2020 – 2026 Gonwe</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/posts.json">posts.json</a>
+        <a href="/atom.xml">atom.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/typescript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
@@ -20,105 +118,206 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/python.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/yaml.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/ini.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <style>
-    body{font-family:'Noto Sans SC',sans-serif;letter-spacing:0.01em}
-    .bg-mesh{background-color:#fafbfc;background-image:radial-gradient(at 0% 0%,oklch(0.7 0.15 250/0.08) 0px,transparent 50%),radial-gradient(at 100% 100%,oklch(0.7 0.12 200/0.06) 0px,transparent 50%)}
-    .content h2{font-size:1.5em;font-weight:700;margin:1.5em 0 .5em}
-    .content h3{font-size:1.25em;font-weight:700;margin:1.2em 0 .5em}
-    .content h4{font-weight:700;margin:1em 0 .5em}
-    .content p{margin-bottom:1em;line-height:1.9;font-size:16px}
-    .content pre{border-radius:8px;overflow-x:auto;margin:1em 0;font-size:14px}
-    .content pre code{background:0;padding:0}
-    .content :not(pre)>code{font-size:.9em;background:rgba(0,0,0,.05);padding:2px 6px;border-radius:4px;color:#c53030}
-    .content img{max-width:100%;border-radius:8px}
-    .content a{color:oklch(0.6 0.2 250)}
-    .content blockquote{border-left:4px solid #e5e7eb;padding-left:16px;color:#6b7280;margin:1em 0}
-    .content ul,.content ol{padding-left:24px;margin-bottom:1em;line-height:1.8}
-    .content table{border-collapse:collapse;width:100%;margin:1em 0}
-    .content td,.content th{border:1px solid #e5e7eb;padding:8px 12px}
-    .content th{background:#f9fafb;font-weight:600}
-    #loading{text-align:center;padding:80px 0;color:#9ca3af}
-    #error{display:none;text-align:center;padding:80px 0}
-    ::selection{background:oklch(0.7 0.15 250/0.2)}
-  </style>
-</head>
-<body class="bg-mesh min-h-screen">
-<header class="sticky top-0 z-50 border-b border-transparent" style="backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(250,251,252,0.75)">
-  <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-    <a href="/" class="font-bold text-lg tracking-tight text-base-content">Gonwe</a>
-    <nav class="flex items-center gap-6 text-sm font-medium text-base-content/60">
-      <a href="/" class="hover:text-base-content transition-colors">首页</a>
-      <a href="/archives" class="hover:text-base-content transition-colors">归档</a>
-    </nav>
-  </div>
-</header>
-<main class="max-w-3xl mx-auto px-4 py-12">
-  <div id="loading"><span class="loading loading-dots loading-lg"></span></div>
-  <div id="error" class="text-center"><p class="text-error text-lg">文章未找到</p><a href="/" class="btn btn-sm mt-4">返回首页</a></div>
-  <article id="post" style="display:none">
-    <h1 id="postTitle" class="text-3xl font-bold mb-2"></h1>
-    <div class="text-sm text-base-content/50 mb-8 flex items-center gap-3">
-      <span id="postDate"></span><span id="postCat" class="badge badge-sm badge-outline"></span>
-    </div>
-    <div id="postContent" class="content"></div>
-  </article>
-</main>
-<footer class="border-t border-base-200/60">
-  <div class="max-w-4xl mx-auto px-6 py-8 text-center text-sm text-base-content/30">
-    © 2020 – 2026 Gonwe
-  </div>
-</footer>
-<script>
-(async () => {
-  const slug = new URLSearchParams(location.search).get('slug');
-  const loading = document.getElementById('loading');
-  const error = document.getElementById('error');
-  const post = document.getElementById('post');
+  <script src="/styles/blog.js"></script>
+  <script>
+    (async () => {
+      const slug = new URLSearchParams(location.search).get('slug');
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      const post = document.getElementById('post');
+      const contentEl = document.getElementById('postContent');
+      const progress = document.getElementById('readProgress');
+      const fabTop = document.getElementById('fabTop');
+      const fabToc = document.getElementById('fabToc');
+      const tocSheet = document.getElementById('tocSheet');
 
-  if (!slug) { loading.style.display = 'none'; error.style.display = 'block'; return; }
+      if (!slug) { loading.style.display = 'none'; error.style.display = 'block'; return; }
 
-  try {
-    const resp = await fetch('/post/' + slug + '.md');
-    if (!resp.ok) throw new Error('not found');
-    let raw = await resp.text();
-    raw = raw.replace(/\r\n/g, '\n');
+      try {
+        const mdUrl = '/post/' + encodeURIComponent(slug) + '.md';
+        const resp = await fetch(mdUrl);
+        if (!resp.ok) throw new Error('not found');
+        const raw = (await resp.text()).replace(/\r\n/g, '\n');
 
-    const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n/);
-    if (!fmMatch) throw new Error('no front matter');
+        const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+        const fm = {};
+        let mdContent = raw.trim();
+        if (fmMatch) {
+          let curKey = '';
+          fmMatch[1].split('\n').forEach(l => {
+            const m = l.match(/^(\w+):\s*(.*)/);
+            if (m) { curKey = m[1]; fm[curKey] = m[2].trim().replace(/^["']|["']$/g, ''); }
+            else if (curKey === 'categories' && !fm.categories) {
+              const item = l.match(/^\s*-\s*(.+)/);
+              if (item) fm.categories = item[1].trim().replace(/^["']|["']$/g, '');
+            }
+          });
+          mdContent = raw.slice(fmMatch[0].length).trim();
+        }
 
-    const fm = {};
-    let curKey = '';
-    fmMatch[1].split('\n').forEach(l => {
-      const m = l.match(/^(\w+):\s*(.*)/);
-      if (m) {
-        curKey = m[1];
-        fm[curKey] = m[2].trim();
-      } else if (curKey === 'categories' && !fm.categories) {
-        const item = l.match(/^\s*-\s*(.+)/);
-        if (item) fm.categories = item[1].trim();
+        const title = fm.title || slug;
+        document.title = title + ' - Gonwe';
+        document.getElementById('postTitle').textContent = title;
+        document.getElementById('postDate').textContent = (fm.date || '').replace(/\//g, '-').slice(0, 10);
+        const catEl = document.getElementById('postCat');
+        if (fm.categories) catEl.textContent = fm.categories;
+        else catEl.style.display = 'none';
+
+        const cjk = (mdContent.match(/[\u4e00-\u9fff]/g) || []).length;
+        const words = (mdContent.replace(/```[\s\S]*?```/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length;
+        const units = cjk + words;
+        const mins = Math.max(1, Math.ceil(units / 380));
+        document.getElementById('postStats').textContent = `约 ${mins} 分钟 · ${units} 字`;
+
+        // Copy raw Markdown & raw link
+        const rawLink = document.getElementById('rawMdLink');
+        rawLink.href = mdUrl;
+        const copyMdBtn = document.getElementById('copyMdBtn');
+        copyMdBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(raw);
+            copyMdBtn.textContent = '已复制 ✓';
+            copyMdBtn.classList.add('ok');
+            gonweToast('已复制原始 Markdown');
+            setTimeout(() => { copyMdBtn.textContent = '复制 Markdown'; copyMdBtn.classList.remove('ok'); }, 1800);
+          } catch { gonweToast('复制失败，请点右侧原文件'); }
+        });
+
+        marked.setOptions({ breaks: true, gfm: true });
+        contentEl.innerHTML = marked.parse(mdContent);
+
+        // Enhance code blocks with language header & one-click copy
+        contentEl.querySelectorAll('pre').forEach(pre => {
+          const code = pre.querySelector('code');
+          if (!code) return;
+          hljs.highlightElement(code);
+          const langMatch = code.className.match(/language-([\w-]+)/);
+          const lang = langMatch ? langMatch[1] : 'text';
+          const wrap = document.createElement('div');
+          wrap.className = 'code-block';
+          const head = document.createElement('div');
+          head.className = 'code-head';
+          const lbl = document.createElement('span');
+          lbl.textContent = lang;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-code';
+          btn.textContent = '复制';
+          btn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(code.textContent || '');
+              btn.textContent = '已复制 ✓';
+              btn.classList.add('copied');
+              setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1600);
+            } catch {}
+          });
+          head.append(lbl, btn);
+          pre.parentNode.insertBefore(wrap, pre);
+          wrap.append(head, pre);
+        });
+
+        // Wrap tables for horizontal scrolling on mobile
+        contentEl.querySelectorAll('table').forEach(tbl => {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
+
+        // Image lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        contentEl.querySelectorAll('img').forEach(img => {
+          img.loading = 'lazy';
+          img.addEventListener('click', () => {
+            lbImg.src = img.src;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+
+        // Build Desktop Sticky TOC & Mobile TOC Sheet
+        const headings = [...contentEl.querySelectorAll('h2, h3')];
+        if (headings.length >= 2) {
+          const tocAside = document.getElementById('tocAside');
+          const tocList = document.getElementById('tocList');
+          const mobileToc = document.getElementById('mobileTocList');
+          const tocLinks = [];
+          headings.forEach((h, i) => {
+            const id = 'sec-' + (i + 1);
+            h.id = id;
+            const makeItem = () => {
+              const li = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#' + id;
+              a.className = 'toc-link ' + (h.tagName === 'H3' ? 'lvl-3' : 'lvl-2');
+              a.textContent = h.textContent.trim();
+              li.appendChild(a);
+              return { li, a };
+            };
+            const dItem = makeItem();
+            tocList.appendChild(dItem.li);
+            tocLinks.push(dItem.a);
+            const mItem = makeItem();
+            mItem.a.addEventListener('click', () => tocSheet.classList.remove('open'));
+            mobileToc.appendChild(mItem.li);
+          });
+          tocAside.style.display = 'block';
+          fabToc.classList.add('show');
+
+          const obs = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+              }
+            }
+          }, { rootMargin: '-76px 0px -72% 0px' });
+          headings.forEach(h => obs.observe(h));
+        }
+
+        // Prev / Next navigation from posts.json
+        fetch('/posts.json').then(r => r.ok ? r.json() : null).then(meta => {
+          if (!meta || !Array.isArray(meta.posts)) return;
+          const idx = meta.posts.findIndex(p => String(p.slug) === String(slug));
+          if (idx < 0) return;
+          const newer = idx > 0 ? meta.posts[idx - 1] : null;
+          const older = idx < meta.posts.length - 1 ? meta.posts[idx + 1] : null;
+          const nav = document.getElementById('postNav');
+          if (!newer && !older) return;
+          nav.innerHTML = '';
+          const addCard = (p, label, cls) => {
+            if (!p) { const sp = document.createElement('div'); nav.appendChild(sp); return; }
+            const a = document.createElement('a');
+            a.href = '/post.html?slug=' + p.slug;
+            a.className = 'post-nav-card ' + cls;
+            a.innerHTML = `<span class="post-nav-lbl">${label}</span><span class="post-nav-title"></span>`;
+            a.querySelector('.post-nav-title').textContent = p.title;
+            nav.appendChild(a);
+          };
+          addCard(newer, '← 上一篇（更新）', 'prev');
+          addCard(older, '下一篇（更早） →', 'next');
+          nav.style.display = 'grid';
+        }).catch(() => {});
+
+        loading.style.display = 'none';
+        post.style.display = 'block';
+      } catch {
+        loading.style.display = 'none';
+        error.style.display = 'block';
       }
-    });
 
-    document.title = (fm.title || slug) + ' - Gonwe';
-    document.getElementById('postTitle').textContent = fm.title || slug;
-    document.getElementById('postDate').textContent = (fm.date || '').replace(/\//g, '-').substring(0, 10);
-
-    const cat = fm.categories;
-    if (cat) document.getElementById('postCat').textContent = cat;
-    else document.getElementById('postCat').style.display = 'none';
-
-    const mdContent = raw.slice(fmMatch[0].length).trim();
-    marked.setOptions({ breaks: true, gfm: true });
-    document.getElementById('postContent').innerHTML = marked.parse(mdContent);
-    hljs.highlightAll();
-
-    loading.style.display = 'none';
-    post.style.display = 'block';
-  } catch (e) {
-    loading.style.display = 'none';
-    error.style.display = 'block';
-  }
-})();
-</script>
-</body></html>
+      // Reading progress & back-to-top
+      window.addEventListener('scroll', () => {
+        const sc = document.documentElement.scrollTop || document.body.scrollTop;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.style.width = Math.min(100, (sc / max) * 100).toFixed(1) + '%';
+        fabTop.classList.toggle('show', sc > 360);
+      }, { passive: true });
+      fabTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      fabToc.addEventListener('click', () => tocSheet.classList.add('open'));
+      document.getElementById('sheetClose').addEventListener('click', () => tocSheet.classList.remove('open'));
+      tocSheet.addEventListener('click', (e) => { if (e.target === tocSheet) tocSheet.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

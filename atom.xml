@@ -1,45 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://gonwe.github.io/</id>
-    <title>Gridea</title>
-    <updated>2020-03-18T13:44:35.060Z</updated>
-    <generator>https://github.com/jpmonette/feed</generator>
-    <link rel="alternate" href="https://gonwe.github.io/"/>
-    <link rel="self" href="https://gonwe.github.io/atom.xml"/>
-    <subtitle>温故而知新</subtitle>
-    <logo>https://gonwe.github.io/images/avatar.png</logo>
-    <icon>https://gonwe.github.io/favicon.ico</icon>
-    <rights>All rights reserved 2020, Gridea</rights>
-    <entry>
-        <title type="html"><![CDATA[Hello Gridea]]></title>
-        <id>https://gonwe.github.io/post/hello-gridea/</id>
-        <link href="https://gonwe.github.io/post/hello-gridea/">
-        </link>
-        <updated>2018-12-11T16:00:00.000Z</updated>
-        <summary type="html"><![CDATA[<p>👏  欢迎使用 <strong>Gridea</strong> ！<br>
-✍️  <strong>Gridea</strong> 一个静态博客写作客户端。你可以用它来记录你的生活、心情、知识、笔记、创意... ...</p>
-]]></summary>
-        <content type="html"><![CDATA[<p>👏  欢迎使用 <strong>Gridea</strong> ！<br>
-✍️  <strong>Gridea</strong> 一个静态博客写作客户端。你可以用它来记录你的生活、心情、知识、笔记、创意... ...</p>
-<!-- more -->
-<p><a href="https://github.com/getgridea/gridea">Github</a><br>
-<a href="https://gridea.dev/">Gridea 主页</a><br>
-<a href="http://fehey.com/">示例网站</a></p>
-<h2 id="特性">特性👇</h2>
-<p>📝  你可以使用最酷的 <strong>Markdown</strong> 语法，进行快速创作</p>
-<p>🌉  你可以给文章配上精美的封面图和在文章任意位置插入图片</p>
-<p>🏷️  你可以对文章进行标签分组</p>
-<p>📋  你可以自定义菜单，甚至可以创建外部链接菜单</p>
-<p>💻  你可以在 <strong>Windows</strong>，<strong>MacOS</strong> 或 <strong>Linux</strong> 设备上使用此客户端</p>
-<p>🌎  你可以使用 <strong>𝖦𝗂𝗍𝗁𝗎𝖻 𝖯𝖺𝗀𝖾𝗌</strong> 或 <strong>Coding Pages</strong> 向世界展示，未来将支持更多平台</p>
-<p>💬  你可以进行简单的配置，接入 <a href="https://github.com/gitalk/gitalk">Gitalk</a> 或 <a href="https://github.com/SukkaW/DisqusJS">DisqusJS</a> 评论系统</p>
-<p>🇬🇧  你可以使用<strong>中文简体</strong>或<strong>英语</strong></p>
-<p>🌁  你可以任意使用应用内默认主题或任意第三方主题，强大的主题自定义能力</p>
-<p>🖥  你可以自定义源文件夹，利用 OneDrive、百度网盘、iCloud、Dropbox 等进行多设备同步</p>
-<p>🌱 当然 <strong>Gridea</strong> 还很年轻，有很多不足，但请相信，它会不停向前 🏃</p>
-<p>未来，它一定会成为你离不开的伙伴</p>
-<p>尽情发挥你的才华吧！</p>
-<p>😘 Enjoy~</p>
-]]></content>
-    </entry>
+  <id>https://gonwe.cn/</id>
+  <title>Gonwe · 温故而知新</title>
+  <subtitle>个人技术备忘与日常折腾记录</subtitle>
+  <updated>2026-12-31T00:00:00Z</updated>
+  <link rel="alternate" href="https://gonwe.cn/"/>
+  <link rel="self" href="https://gonwe.cn/atom.xml"/>
+  <author><name>Gonwe</name></author>
+  <entry>
+    <title>GitHub 仓库公开前的脱敏检查备忘</title>
+    <id>https://gonwe.cn/post.html?slug=250</id>
+    <link href="https://gonwe.cn/post.html?slug=250"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>把自用小工具转成公开仓库前，每次容易漏掉的一些排查项记在这里，以后公开新项目前照着扫一遍。 1. 旧构建错误日志：如 yarn-error.log、npm-debug.log，里面常带着本机 PATH 和完整用户目录路径； 2. 包元信息里…</summary>
+  </entry>
+  <entry>
+    <title>旧 Android 手机作 Linux 副屏与虚拟麦备忘</title>
+    <id>https://gonwe.cn/post.html?slug=246</id>
+    <link href="https://gonwe.cn/post.html?slug=246"/>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>用 Go 单二进制 + 原生 Android Canvas + KDE Plasma 6 部件写了个自用副屏小工具 DeskPulse，把抽屉里的旧手机当桌面监控屏、虚拟麦克风/扬声器、虚拟摄像头和 KDE 通知提醒屏用。记几个实现时踩过的…</summary>
+  </entry>
+  <entry>
+    <title>PipeWire 虚拟麦克风排查命令备忘（wpctl / pw-cat）</title>
+    <id>https://gonwe.cn/post.html?slug=249</id>
+    <link href="https://gonwe.cn/post.html?slug=249"/>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>排查 PipeWire 虚拟麦克风无声、声音偏小或采样率不对时，经常要翻的几条命令和踩过的坑记在这里。 在 wpctl status 的 Streams 下可以直接看到目标程序有没有真正连到虚拟输入源。 注意：pw-cat -r 不加 --…</summary>
+  </entry>
+  <entry>
+    <title>CachyOS / KDE Plasma 6 装机备忘：Fcitx5、NVIDIA Wayland 与 Tailscale</title>
+    <id>https://gonwe.cn/post.html?slug=245</id>
+    <link href="https://gonwe.cn/post.html?slug=245"/>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>换用 CachyOS + KDE Plasma 6 + Wayland 后，把几处重装时经常要翻的配置集中记一下。 KDE Wayland 下不要在环境变量里乱写 GTKIMMODULE=fcitx 和 QTIMMODULE=fcitx，容…</summary>
+  </entry>
+  <entry>
+    <title>KDE Plasma 6 面板 AI 额度插件开发备忘</title>
+    <id>https://gonwe.cn/post.html?slug=244</id>
+    <link href="https://gonwe.cn/post.html?slug=244"/>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>为了少切终端看额度，参考 Quota Glance 写了个 KDE Plasma 6 面板部件 ai-usage-indicator。记录一下结构和常用调试命令，方便以后维护。 - QML6 界面层（plasma/contents/ui/）…</summary>
+  </entry>
+  <entry>
+    <title>Svelte 5 Runes 组件封装与 llms.txt 备忘</title>
+    <id>https://gonwe.cn/post.html?slug=243</id>
+    <link href="https://gonwe.cn/post.html?slug=243"/>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>整理个人练习项目 svelte-dashboard-ui 和静态模板 svelte-corp-site 时记的一些 Svelte 5 写法与打包备忘。 - 外部可双向绑定的属性统一用 $bindable，比旧语法更清楚； - 用 Snipp…</summary>
+  </entry>
+  <entry>
+    <title>单 HTML + Marked.js 静态博客改造记录</title>
+    <id>https://gonwe.cn/post.html?slug=248</id>
+    <link href="https://gonwe.cn/post.html?slug=248"/>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>以前用过 Typecho 和 Gridea，换机器维护环境太麻烦，后来把 gonwe.cn 改成了托管在 GitHub Pages 的零构建纯静态结构，记一下几个要点以免以后改页面踩坑。 新增文章只需要往 post/ 加一个 .md 文件，…</summary>
+  </entry>
+  <entry>
+    <title>Linux Wayland 下 Tauri v2 网页封装与 AUR 打包踩坑备忘</title>
+    <id>https://gonwe.cn/post.html?slug=242</id>
+    <link href="https://gonwe.cn/post.html?slug=242"/>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>之前在 Linux 下用 Tauri v2 + WebKitGTK 封过几个常用网页（doubao-desktop、chatgpt-desktop），后来把通用模板抽成了 web2aur。把几个容易忘记的坑记下来方便后面翻。 启动包装脚本里…</summary>
+  </entry>
+  <entry>
+    <title>小米电视重启后网络 ADB 5555 失效处理记录</title>
+    <id>https://gonwe.cn/post.html?slug=241</id>
+    <link href="https://gonwe.cn/post.html?slug=241"/>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>实测 MiTV4-ANSM0（Android 6.0.1）重启后，Settings.Global.ADBENABLED 仍为 1，但 127.0.0.1:5555 实际没监听，导致电脑连不上网络 ADB。记一下不 Root 的处理方式（对应…</summary>
+  </entry>
+  <entry>
+    <title>多台 Linux 机器用 Git Bare Repo 同步 dotfiles 备忘</title>
+    <id>https://gonwe.cn/post.html?slug=247</id>
+    <link href="https://gonwe.cn/post.html?slug=247"/>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <category term="Linux 折腾"/>
+    <summary>几台自用 Linux 机器同步配置时，不想维护一堆软链接，改用 Git Bare Repo 直接把 $HOME 当工作树，记一下初始化、分层和还原命令。 关键是最后一句 showUntrackedFiles no，不然 dotfiles s…</summary>
+  </entry>
+  <entry>
+    <title>Winget 新手使用指南</title>
+    <id>https://gonwe.cn/post.html?slug=240</id>
+    <link href="https://gonwe.cn/post.html?slug=240"/>
+    <updated>2024-12-25T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>Winget（Windows Package Manager）是微软为 Windows 提供的一个命令行工具，旨在简化软件的安装、更新和卸载。它可以帮助你通过命令行轻松管理你的程序。本文将为你详细介绍 Winget 的安装、配置、常用命令以…</summary>
+  </entry>
+  <entry>
+    <title>Windows11 LTSC 无法访问 局域网服务器共享文件 解决方法</title>
+    <id>https://gonwe.cn/post.html?slug=199</id>
+    <link href="https://gonwe.cn/post.html?slug=199"/>
+    <updated>2024-12-04T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>重新安装系统 Windows 10 企业版 LTSC 后，原本可以访问局域网本地服务器的共享目录，现在不能访问了，就是出现下图信息 - 开始按住快捷键win+R，在运行窗口输入“gpedit.msc”回车运行或按“确定”按钮 - 在弹出的“…</summary>
+  </entry>
+  <entry>
+    <title>WSL2 使用GUI软件</title>
+    <id>https://gonwe.cn/post.html?slug=237</id>
+    <link href="https://gonwe.cn/post.html?slug=237"/>
+    <updated>2024-11-27T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>在 WSL2 中为 Linux 系统创建一个独立的桌面环境，可以使用 WSLg（Windows Subsystem for Linux GUI）自带的 GUI 支持，或者搭建一个完整的 Linux 桌面环境（如 GNOME、KDE 等）通过…</summary>
+  </entry>
+  <entry>
+    <title>Thinkbook 14p Gen2 ACH 强刷BIOS文件救砖教程</title>
+    <id>https://gonwe.cn/post.html?slug=227</id>
+    <link href="https://gonwe.cn/post.html?slug=227"/>
+    <updated>2024-06-14T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>前几天在整理电脑文件驱动时发现官网有BIOS更新，心血来潮想着把BIOS升级了，于是在官网下载了升级文件，结果升级完成重启后黑屏，无法进入任何BIOS，显示器也无法显示任何信息，等了十几分钟依旧不行，加上我的电源线是65W的PD，所以我怀疑…</summary>
+  </entry>
+  <entry>
+    <title>Bun 简单上手教程</title>
+    <id>https://gonwe.cn/post.html?slug=225</id>
+    <link href="https://gonwe.cn/post.html?slug=225"/>
+    <updated>2024-05-28T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>Bun 是一款新的 JavaScript 运行时环境，与 Node.js 有一些明显的不同和优势。以下是一篇简单的 Bun 上手教程，包含了 Bun 和 Node.js 的比较、Bun 的优势、使用方法以及如何在现有的 Node.js 项目…</summary>
+  </entry>
+  <entry>
+    <title>让网站支持PWA（Progressive Web App）</title>
+    <id>https://gonwe.cn/post.html?slug=224</id>
+    <link href="https://gonwe.cn/post.html?slug=224"/>
+    <updated>2024-05-27T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>PWA（Progressive Web App）是一种渐进式网页应用，它通过使用各种技术来增强Web应用的功能，使得网站的体验更加接近原生应用。PWA的主要特点包括可靠、快速、具有沉浸式的用户体验等。在移动端，PWA使用标准化框架，使得We…</summary>
+  </entry>
+  <entry>
+    <title>修复 Docker 启动失败和 WSL 提示系统找不到路径问题的教程</title>
+    <id>https://gonwe.cn/post.html?slug=209</id>
+    <link href="https://gonwe.cn/post.html?slug=209"/>
+    <updated>2024-05-24T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>在某天尝试打开 Docker 时，发现无法启动。为了确认问题，我在终端中输入了以下命令来查看当前系统下安装的 Linux 发行版： 但是，命令提示系统找不到指定的路径。这表明可能是 WSL 组件安装失败了。 为了解决这个问题，我首先尝试在…</summary>
+  </entry>
+  <entry>
+    <title>Docker常用命令</title>
+    <id>https://gonwe.cn/post.html?slug=226</id>
+    <link href="https://gonwe.cn/post.html?slug=226"/>
+    <updated>2024-04-20T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>Docker常用命令包括多种类型，如启动类命令、镜像命令、容器生命周期管理命令、容器运维操作命令、容器资源管理命令以及系统信息日志命令等。以下是一些主要的Docker命令： 一、启动类命令： - systemctl start docker…</summary>
+  </entry>
+  <entry>
+    <title>Android 开发环境搭建</title>
+    <id>https://gonwe.cn/post.html?slug=218</id>
+    <link href="https://gonwe.cn/post.html?slug=218"/>
+    <updated>2024-03-22T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>Windows 下的开发环境搭建 安装 scoop包管理器1 scoop bucket add java scoop install openjdk8-redhat-jre 安装 Android Studio scoop bucket ad…</summary>
+  </entry>
+  <entry>
+    <title>解决教程：在Windows rsync同步文件时connection unexpectedly</title>
+    <id>https://gonwe.cn/post.html?slug=207</id>
+    <link href="https://gonwe.cn/post.html?slug=207"/>
+    <updated>2023-11-08T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>在使用cwrsync客户端软件将文件同步到服务器时，我们遇到了一些问题。具体来说，当我们尝试使用rsync命令时，命令报错。错误信息如下： 经过仔细检查，我们发现在客户端Windows 10系统中之前安装了openssh。 为了解决这个问题…</summary>
+  </entry>
+  <entry>
+    <title>使用Chrome浏览器进行H5页面调试</title>
+    <id>https://gonwe.cn/post.html?slug=204</id>
+    <link href="https://gonwe.cn/post.html?slug=204"/>
+    <updated>2023-11-08T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>在进行H5页面调试之前，请确保您的网络环境正常。可以科学上网，如果网络不稳定，可能会导致调试过程中出现问题。 将您的手机通过数据线连接到电脑，并确保手机已开启“文件传输”功能。这将允许您在电脑上访问和操作手机上的文件。 在连接成功后，您需要…</summary>
+  </entry>
+  <entry>
+    <title>export default function foo() 和 const foo =  () =&amp;gt; {} 的区别</title>
+    <id>https://gonwe.cn/post.html?slug=198</id>
+    <link href="https://gonwe.cn/post.html?slug=198"/>
+    <updated>2023-05-10T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>export default function foo 和 const foo = = {} 都是用于定义 JavaScript 中的函数的语法，但它们之间有几个区别。 export default function foo 使用了函数声明…</summary>
+  </entry>
+  <entry>
+    <title>腾讯轻量级应用服务器 Typecho 配置 SSL 证书</title>
+    <id>https://gonwe.cn/post.html?slug=197</id>
+    <link href="https://gonwe.cn/post.html?slug=197"/>
+    <updated>2023-05-05T00:00:00Z</updated>
+    <category term="教程·资源"/>
+    <summary>在您开始此教程之前，请确保已经完成了以下步骤： 1. 已购买有效的 SSL 证书 2. 已将域名解析到服务器上，并配置了 Nginx 环境。如果您还没有搭建 Nginx ，请参考相关文档。 3. 本文档以证书名称 www.gonwe.cn…</summary>
+  </entry>
+  <entry>
+    <title>在React中使用useEffect钩子来处理生命周期事件</title>
+    <id>https://gonwe.cn/post.html?slug=192</id>
+    <link href="https://gonwe.cn/post.html?slug=192"/>
+    <updated>2023-03-13T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>useEffect是React中的一个hooks，它允许函数组件执行额外的操作，比如订阅数据、手动修改 DOM，或者其他需要在组件卸载时清除的操作。其中可以控制参数为: 1. 第一个参数（必须）：一个回调函数，这个回调函数会在组件渲染后执行…</summary>
+  </entry>
+  <entry>
+    <title>在 Vue项目 中使用 TypeScript</title>
+    <id>https://gonwe.cn/post.html?slug=189</id>
+    <link href="https://gonwe.cn/post.html?slug=189"/>
+    <updated>2023-03-10T00:00:00Z</updated>
+    <category term="前端开发"/>
+    <summary>在 Vue 中使用 TypeScript 的入门教程 ========================== TypeScript 是 JavaScript 的一个超集，它为开发者提供了更强的类型检查、代码提示以及更好的可维护性。在 Vue…</summary>
+  </entry>
 </feed>
