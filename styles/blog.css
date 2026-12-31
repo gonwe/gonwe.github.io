@@ -166,9 +166,9 @@ button, input { font: inherit; color: inherit; }
 }
 .hero-meta-dot { opacity: 0.4; }
 
-/* Search & Category Filter Bar (Unified single row on desktop) */
+/* Search & Category Filter Bar (Unified single row on desktop, right below navbar) */
 .toolbar {
-  padding: 20px 0 12px;
+  padding: 26px 0 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
 .toolbar .cat-strip {
@@ -586,7 +586,7 @@ button, input { font: inherit; color: inherit; }
   .hero { padding-top: 24px; padding-bottom: 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
   .avatar { width: 46px; height: 46px; border-radius: 12px; }
   .hero-name { font-size: 21px; }
-  .toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 0 8px; }
+  .toolbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 18px 0 10px; }
   .toolbar .cat-strip { order: 2; padding-bottom: 2px; }
   .search-wrap, .search-wrap:focus-within { width: 100%; order: 1; }
   .search-input { height: 38px; font-size: 14px; }

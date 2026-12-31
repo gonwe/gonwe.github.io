@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://gonwe.cn/</id>
-  <title>静水观澜</title>
-  <subtitle>心有静水，眼观万澜。</subtitle>
+  <title>清风自鸣</title>
+  <subtitle>个人技术备忘与日常折腾记录</subtitle>
   <updated>2026-12-31T00:00:00Z</updated>
   <link rel="alternate" href="https://gonwe.cn/"/>
   <link rel="self" href="https://gonwe.cn/atom.xml"/>
-  <author><name>静水观澜</name></author>
+  <author><name>清风自鸣</name></author>
   <entry>
     <title>GitHub 仓库公开前的脱敏检查备忘</title>
     <id>https://gonwe.cn/post.html?slug=250</id>
