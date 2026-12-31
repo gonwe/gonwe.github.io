@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="12" y1="30" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="#ffffff" stroke-opacity="0.12"/>
+  <!-- Still mind / calm reflection orb above horizon -->
+  <circle cx="32" cy="21.5" r="5.5" fill="#f8fafc"/>
+  <!-- Still water horizon line -->
+  <line x1="13" y1="31.5" x2="51" y2="31.5" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Observing ripples / gentle waves below -->
+  <path d="M14 39.5 C20 35.5, 26 43.5, 32 39.5 C38 35.5, 44 43.5, 50 39.5" stroke="url(#wave)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M19 47 C23.5 44.2, 27.5 49.8, 32 47 C36.5 44.2, 40.5 49.8, 45 47" stroke="url(#wave)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.65"/>
+</svg>

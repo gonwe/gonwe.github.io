@@ -1,6 +1,6 @@
-# Gonwe · 温故而知新
+# 静水观澜 · gonwe.cn
 
-> 个人技术备忘录与折腾记录（Linux 桌面、KDE Plasma 6、PipeWire、Tauri/AUR、Android 工具、前端与日常笔记）。
+> 心有静水，眼观万澜。个人技术备忘录（Linux 桌面、KDE Plasma 6、PipeWire、Tauri/AUR、Android 工具、前端与日常记录）。
 
 ## AI / Machine-Readable Endpoints
 

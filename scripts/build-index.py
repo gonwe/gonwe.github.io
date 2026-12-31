@@ -121,8 +121,8 @@ def build_all():
     public_posts = [{k: v for k, v in p.items() if not k.startswith("_")} for p in posts]
     years = sorted({p["year"] for p in posts}, reverse=True)
     meta = {
-        "site": "Gonwe",
-        "subtitle": "温故而知新",
+        "site": "静水观澜",
+        "subtitle": "心有静水，眼观万澜。",
         "url": SITE_URL,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total": len(public_posts),
@@ -136,9 +136,9 @@ def build_all():
 
     # 2. Write llms.txt (following llmstxt.org specification)
     llms_lines = [
-        "# Gonwe · 温故而知新",
+        "# 静水观澜 · gonwe.cn",
         "",
-        "> 个人技术备忘录与折腾记录（Linux 桌面、KDE Plasma 6、PipeWire、Tauri/AUR、Android 工具、前端与日常笔记）。",
+        "> 心有静水，眼观万澜。个人技术备忘录（Linux 桌面、KDE Plasma 6、PipeWire、Tauri/AUR、Android 工具、前端与日常记录）。",
         "",
         "## AI / Machine-Readable Endpoints",
         "",
@@ -164,7 +164,7 @@ def build_all():
 
     # 3. Write llms-full.txt (complete blog Markdown corpus)
     full_parts = [
-        "# Gonwe · 温故而知新 (Full Markdown Corpus)",
+        "# 静水观澜 · gonwe.cn (Full Markdown Corpus)",
         "",
         f"> Source: {SITE_URL} | Index: {SITE_URL}/llms.txt | Total Posts: {len(posts)}",
         "",
@@ -201,12 +201,12 @@ def build_all():
     atom_xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>{SITE_URL}/</id>
-  <title>Gonwe · 温故而知新</title>
-  <subtitle>个人技术备忘与日常折腾记录</subtitle>
+  <title>静水观澜</title>
+  <subtitle>心有静水，眼观万澜。</subtitle>
   <updated>{updated_iso}</updated>
   <link rel="alternate" href="{SITE_URL}/"/>
   <link rel="self" href="{SITE_URL}/atom.xml"/>
-  <author><name>Gonwe</name></author>
+  <author><name>静水观澜</name></author>
 {chr(10).join(atom_entries)}
 </feed>
 """
@@ -216,12 +216,12 @@ def build_all():
     index_path = ROOT / "index.html"
     if index_path.exists():
         idx_html = index_path.read_text(encoding="utf-8")
-        # Build SSR stats
-        year_span = f"{years[0]}–{years[-1]}" if len(years) >= 2 else (years[0] if years else "")
+        # Build understated baseline stats
+        year_span = f"{years[-1]}–{years[0]}" if len(years) >= 2 else (years[0] if years else "")
         stats_html = (
-            f'<div><span class="stat-val">{len(posts)}</span><span class="stat-lbl">篇备忘</span></div>'
-            f'<div><span class="stat-val">{len(cat_counts)}</span><span class="stat-lbl">个分类</span></div>'
-            f'<div><span class="stat-val">{year_span}</span><span class="stat-lbl">时间跨度</span></div>'
+            f'<span>{len(posts)} 篇备忘</span>'
+            f'<span class="hero-meta-dot">·</span>'
+            f'<span>{year_span}</span>'
         )
         # Build category buttons
         cat_btns = [f'<button type="button" class="cat-pill is-active" data-cat="">全部 <span class="pill-n">{len(posts)}</span></button>']
@@ -230,17 +230,30 @@ def build_all():
                 f'<button type="button" class="cat-pill" data-cat="{html.escape(cat)}">{html.escape(cat)} <span class="pill-n">{cnt}</span></button>'
             )
         cats_html = "".join(cat_btns)
-        # Build SSR post list
-        rows = []
+        # Build year-grouped SSR post list
+        groups_html = []
+        by_year = {}
         for p in posts:
-            rows.append(
-                f'    <a href="/post.html?slug={p["slug"]}" class="post-row" data-cat="{html.escape(p["category"])}" data-q="{html.escape((p["title"] + " " + p["category"] + " " + p["excerpt"]).lower())}">\n'
-                f'      <time class="post-date" datetime="{p["date"]}">{p["short_date"]}</time>\n'
-                f'      <span class="post-title">{html.escape(p["title"])}</span>\n'
-                f'      <span class="post-meta-right"><span class="post-cat">{html.escape(p["category"])}</span><span class="post-read">{p["reading_min"]}m</span></span>\n'
-                f'    </a>'
+            by_year.setdefault(p["year"], []).append(p)
+        for y in years:
+            y_rows = []
+            for p in by_year.get(y, []):
+                y_rows.append(
+                    f'      <a href="/post.html?slug={p["slug"]}" class="post-row" data-cat="{html.escape(p["category"])}" data-q="{html.escape((p["title"] + " " + p["category"] + " " + p["excerpt"]).lower())}">\n'
+                    f'        <time class="post-date" datetime="{p["date"]}">{p["date"][5:]}</time>\n'
+                    f'        <span class="post-title">{html.escape(p["title"])}</span>\n'
+                    f'        <span class="post-meta-right"><span class="post-cat">{html.escape(p["category"])}</span><span class="post-read">{p["reading_min"]}m</span></span>\n'
+                    f'      </a>'
+                )
+            groups_html.append(
+                f'    <div class="home-year-group" data-year="{y}">\n'
+                f'      <div class="home-year-label">{y}</div>\n'
+                f'      <div class="post-list">\n'
+                + "\n".join(y_rows) +
+                f'\n      </div>\n'
+                f'    </div>'
             )
-        list_html = "\n".join(rows)
+        list_html = "\n".join(groups_html)
 
         def replace_block(src: str, name: str, content: str) -> str:
             pat = re.compile(rf"(<!-- {name}:START -->)[\s\S]*?(<!-- {name}:END -->)")
