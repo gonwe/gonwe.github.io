@@ -2,7 +2,7 @@
   "site": "清风自鸣",
   "subtitle": "个人技术备忘与日常折腾记录",
   "url": "https://gonwe.cn",
-  "generated_at": "2026-12-31T02:26:05Z",
+  "generated_at": "2026-12-31T02:27:45Z",
   "total": 32,
   "years": [
     "2026",
@@ -54,8 +54,8 @@
       "year": "2026",
       "category": "前端开发",
       "excerpt": "以前用过 Typecho 和 Gridea，换机器维护环境比较麻烦，后来把 gonwe.cn（清风自鸣）改成了托管在 GitHub Pages 的轻量纯静态结构。最近又去掉了浏览器端运行时的 Tailwind / DaisyUI CDN，补…",
-      "chars": 737,
-      "reading_min": 2,
+      "chars": 931,
+      "reading_min": 3,
       "url": "https://gonwe.cn/post.html?slug=248",
       "markdown_url": "https://gonwe.cn/post/248.md"
     },

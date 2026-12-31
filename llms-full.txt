@@ -86,14 +86,28 @@ gonwe.github.io/
 
 ### 2. 用 `status: hidden` 隐藏不想公开的旧笔记
 
-早期导入过不少读书笔记、零碎报错和极短草稿，不想删掉文件但也不想污染首页和 AI 索引。现在在 Front Matter 里加一行：
+早期导入过不少读书笔记、零碎报错和极短草稿，不想直接删掉但也不想留在首页和 AI 索引里。现在支持在文章 Front Matter 里通过以下任意写法隐藏文章：
 
 ```yaml
-status: hidden
+status: hidden   # 也支持 draft / private，或单独写 hidden: true
 ```
 
-- `scripts/build-index.py` 会自动跳过 `hidden / draft / private` 文章，不写入 `index.html`、`posts.json`、`llms.txt`、`llms-full.txt` 和 `atom.xml`；
-- `post.html` 在渲染前也会校验该字段，命中后直接按未找到处理。
+隐藏由两层共同生效：
+
+1. **构建索引层（`scripts/build-index.py`）**：扫描 `post/*.md` 时自动跳过隐藏文章，不会写入 `index.html`、`archives/`、`posts.json`、`llms.txt`、`llms-full.txt` 和 `atom.xml`；
+2. **前端渲染层（`post.html`）**：读取 Markdown 后先解析 Front Matter，命中隐藏状态直接中断渲染并提示「文章未找到」。
+
+平时管理隐藏文章常用两条命令：
+
+```bash
+# 查看当前有哪些隐藏文章
+grep -l '^status: hidden' post/*.md
+
+# 恢复某篇公开：把 status: hidden 改回 status: publish 后重新生成索引
+python3 scripts/build-index.py
+```
+
+> **安全边界备忘**：`gonwe.github.io` 本身是公开仓库，`status: hidden` 属于**站点软隐藏**（不在页面、归档、搜索和 `llms.txt` 暴露），如果有人直接猜到文件名访问 `/post/<slug>.md` 或翻 Git 仓库依然能看到原文件。真正涉及隐私或密钥的内容不要放进博客仓库，直接放私有仓库或本地保存。
 
 ### 3. 兼容旧文章多行 `categories`
 
