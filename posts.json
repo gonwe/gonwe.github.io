@@ -2,8 +2,8 @@
   "site": "清风自鸣",
   "subtitle": "个人技术备忘与日常折腾记录",
   "url": "https://gonwe.cn",
-  "generated_at": "2026-12-31T02:27:45Z",
-  "total": 32,
+  "generated_at": "2026-12-31T02:32:20Z",
+  "total": 42,
   "years": [
     "2026",
     "2024",
@@ -13,7 +13,7 @@
   "categories": [
     {
       "name": "教程·资源",
-      "count": 8
+      "count": 9
     },
     {
       "name": "前端开发",
@@ -21,7 +21,7 @@
     },
     {
       "name": "Linux 折腾",
-      "count": 6
+      "count": 15
     },
     {
       "name": "服务端开发",
@@ -86,6 +86,19 @@
       "markdown_url": "https://gonwe.cn/post/249.md"
     },
     {
+      "slug": "260",
+      "title": "给服务器准备一个精简的 Tailscale 安装脚本",
+      "date": "2026-12-29",
+      "short_date": "26-12-29",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "给 Arch / CachyOS 服务器做初始化时，我只想装 Tailscale 并接入自建控制服务器，不需要把桌面软件和 AUR 工具一起搬上去，于是单独做了一个 server.sh。 它通过系统包管理器安装 Tailscale，启用 t…",
+      "chars": 293,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=260",
+      "markdown_url": "https://gonwe.cn/post/260.md"
+    },
+    {
       "slug": "245",
       "title": "CachyOS / KDE Plasma 6 装机备忘：Fcitx5、NVIDIA Wayland 与 Tailscale",
       "date": "2026-12-29",
@@ -99,6 +112,19 @@
       "markdown_url": "https://gonwe.cn/post/245.md"
     },
     {
+      "slug": "259",
+      "title": "CachyOS 突然很卡：这次是更新编译和 I/O 压力",
+      "date": "2026-12-25",
+      "short_date": "26-12-25",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "桌面卡得厉害时，光看 CPU 使用率很容易漏掉真正的线索。那次沿着进程树和系统压力查下去，发现自动更新正在编译 AUR 软件。 进程树把 cachy-auto-update → paru → makepkg → cargo → rustc…",
+      "chars": 277,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=259",
+      "markdown_url": "https://gonwe.cn/post/259.md"
+    },
+    {
       "slug": "244",
       "title": "KDE Plasma 6 面板 AI 额度插件开发备忘",
       "date": "2026-12-22",
@@ -110,6 +136,19 @@
       "reading_min": 1,
       "url": "https://gonwe.cn/post.html?slug=244",
       "markdown_url": "https://gonwe.cn/post/244.md"
+    },
+    {
+      "slug": "258",
+      "title": "电脑突然黑屏关机：一次 Ryzen 温度排查记录",
+      "date": "2026-12-17",
+      "short_date": "26-12-17",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "电脑突然断电一样黑屏，重启后想知道是不是哪个进程惹的祸。这次查到的线索更像温度问题，但没有足够证据指定某个进程或某个坏掉的硬件。 上一轮启动的日志突然结束；新启动的内核日志里出现了上次复位与 CPU 温度限制有关的记录。重复查看 senso…",
+      "chars": 358,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=258",
+      "markdown_url": "https://gonwe.cn/post/258.md"
     },
     {
       "slug": "243",
@@ -138,6 +177,58 @@
       "markdown_url": "https://gonwe.cn/post/242.md"
     },
     {
+      "slug": "257",
+      "title": "让 Deepin 应用在 Arch 桌面单独打开：一次 Distrobox 尝试",
+      "date": "2026-12-11",
+      "short_date": "26-12-11",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "想用的是 Deepin 的个别应用窗口，而不是再开一整个桌面。于是试了 Distrobox：在容器里准备 Deepin 环境，再把应用入口导出到当前桌面。 当时用 Deepin 25 容器安装了计算器，通过 distrobox-export…",
+      "chars": 268,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=257",
+      "markdown_url": "https://gonwe.cn/post/257.md"
+    },
+    {
+      "slug": "256",
+      "title": "WinApps 换 WinBoat：迁移旧 Windows 之前先复制",
+      "date": "2026-12-11",
+      "short_date": "26-12-11",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "想把 Linux 桌面上的 Windows 应用管理得更省心，于是研究了 WinApps 和 WinBoat。两者都涉及 Windows 虚拟机和远程应用显示；换一个前端，并不意味着虚拟机本身会自动变快。 虽然底层用到了相近的镜像，但两边的…",
+      "chars": 359,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=256",
+      "markdown_url": "https://gonwe.cn/post/256.md"
+    },
+    {
+      "slug": "255",
+      "title": "Tailscale 在线却不直连，以及 SSH 登录失败的两次排查",
+      "date": "2026-12-10",
+      "short_date": "26-12-10",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "设备在 Tailscale 里显示在线，不代表两端一定能直接通信。那次连接走了 DERP 中继，SSH 又登录失败，看起来像一件事，实际要分开看。 status 里的在线状态和 netcheck 的 UDP 可用，都不能单独证明两台机器之间…",
+      "chars": 302,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=255",
+      "markdown_url": "https://gonwe.cn/post/255.md"
+    },
+    {
+      "slug": "254",
+      "title": "Tailscale 遇到 Clash Verge TUN：直连规则也可能走错网卡",
+      "date": "2026-12-10",
+      "short_date": "26-12-10",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "开启 Clash Verge 的 TUN 后，普通网站正常，Tailscale 内网却不通。关掉 TUN 能恢复，但我平时两个都要用，所以继续查它们的路径。 Mihomo 的日志显示自动选择了物理网卡。也就是说，规则虽然写着 DIRECT，…",
+      "chars": 447,
+      "reading_min": 2,
+      "url": "https://gonwe.cn/post.html?slug=254",
+      "markdown_url": "https://gonwe.cn/post/254.md"
+    },
+    {
       "slug": "241",
       "title": "小米电视重启后网络 ADB 5555 失效处理记录",
       "date": "2026-12-08",
@@ -162,6 +253,45 @@
       "reading_min": 1,
       "url": "https://gonwe.cn/post.html?slug=247",
       "markdown_url": "https://gonwe.cn/post/247.md"
+    },
+    {
+      "slug": "253",
+      "title": "Konsole 透明了却不模糊？记一下两个开关",
+      "date": "2026-12-04",
+      "short_date": "26-12-04",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "想给 Konsole 做一点半透明的磨砂效果，容易漏掉的一点是：窗口透明度和桌面模糊是两件事。 在当前 Konsole 配置方案的「外观」里编辑使用中的配色，调整背景透明度，并勾选「模糊背景」。如果仍然只有透明没有模糊，再检查 KDE 的…",
+      "chars": 174,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=253",
+      "markdown_url": "https://gonwe.cn/post/253.md"
+    },
+    {
+      "slug": "252",
+      "title": "CachyOS 清理软件和自动更新：先盘点再动手",
+      "date": "2026-12-04",
+      "short_date": "26-12-04",
+      "year": "2026",
+      "category": "Linux 折腾",
+      "excerpt": "电脑用久了，应用菜单越来越长，想清理又怕把桌面依赖删掉。这次给 CachyOS 做了一次盘点，顺便检查自动更新到底在干什么。 此外还要看应用菜单、手动放置的程序和默认打开方式。pacman -Qdt 只是一份候选清单，不等于可以整份删除；应…",
+      "chars": 314,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=252",
+      "markdown_url": "https://gonwe.cn/post/252.md"
+    },
+    {
+      "slug": "251",
+      "title": "Codex 接入 Cloudflare 的一次配置备忘",
+      "date": "2026-12-03",
+      "short_date": "26-12-03",
+      "year": "2026",
+      "category": "教程·资源",
+      "excerpt": "想让 Codex 帮忙处理 Cloudflare 的事情，就把 Skills、MCP 和命令行工具接到了一起。它们各有分工：Skills 是使用说明，MCP 提供服务连接，CLI 则方便在终端检查和操作。 安装 Cloudflare Ski…",
+      "chars": 355,
+      "reading_min": 1,
+      "url": "https://gonwe.cn/post.html?slug=251",
+      "markdown_url": "https://gonwe.cn/post/251.md"
     },
     {
       "slug": "240",
